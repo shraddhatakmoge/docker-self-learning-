@@ -1,0 +1,33 @@
+import os
+import json
+import numpy as np
+
+from sklearn.metrics import (
+    mean_absolute_error,
+    mean_squared_error,
+    r2_score
+)
+
+
+def model_evaluation(model, X_test, y_test):
+
+    predictions = model.predict(X_test)
+
+    mae = mean_absolute_error(y_test, predictions)
+    mse = mean_squared_error(y_test, predictions)
+    rmse = np.sqrt(mse)
+    r2 = r2_score(y_test, predictions)
+
+    metrics = {
+        "MAE": float(mae),
+        "MSE": float(mse),
+        "RMSE": float(rmse),
+        "R2 Score": float(r2)
+    }
+
+    os.makedirs("artifacts", exist_ok=True)
+
+    with open("artifacts/metrics.json", "w") as file:
+        json.dump(metrics, file, indent=4)
+
+    print(metrics)
